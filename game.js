@@ -1134,9 +1134,7 @@ function updateGuards(delta) {
     updateHUD();
 }
 
-// --------------------------------------------------
-// DAMPENER EFFECTS
-// --------------------------------------------------
+
 
 function updateDampeners(delta) {
     if (level !== 2 || gameState !== "playing") {
@@ -1190,9 +1188,6 @@ function updateDampeners(delta) {
     updateHUD();
 }
 
-// --------------------------------------------------
-// GAME UPDATE
-// --------------------------------------------------
 
 function update(delta) {
     if (gameState !== "playing") return;
@@ -1225,9 +1220,7 @@ function update(delta) {
     }
 }
 
-// --------------------------------------------------
-// WIN AND FAILURE SCREENS
-// --------------------------------------------------
+
 
 function finishGame(won, reason = "") {
     if (
@@ -1264,9 +1257,6 @@ function finishGame(won, reason = "") {
     ui.endScreen.classList.remove("hidden");
 }
 
-// --------------------------------------------------
-// MENU AND GAME CONTROLS
-// --------------------------------------------------
 
 function startGame() {
     initializeAudio();
@@ -1308,9 +1298,7 @@ function backToMenu() {
     ui.endScreen.classList.add("hidden");
 }
 
-// --------------------------------------------------
-// MAIN GAME LOOP
-// --------------------------------------------------
+
 
 function gameLoop(timestamp) {
     const delta = lastTime
@@ -1326,9 +1314,6 @@ function gameLoop(timestamp) {
     requestAnimationFrame(gameLoop);
 }
 
-// --------------------------------------------------
-// KEYBOARD INPUT
-// --------------------------------------------------
 
 document.addEventListener("keydown", event => {
     const key = event.key.toLowerCase();
