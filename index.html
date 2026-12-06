@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marimba Hypsometer | Rhythm Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+
+        <header class="game-header">
+            <div>
+                <h1>MARIMBA HYPSOMETER</h1>
+                <p>THE RHYTHM OF THE ANCIENT HEIGHTS</p>
+            </div>
+            <div class="game-id">GAME ID: G0853</div>
+        </header>
+
+        <section class="hud">
+            <div>LEVEL <span id="level">1</span></div>
+            <div>SCORE <span id="score">0</span></div>
+            <div>MEASUREMENTS <span id="measurements">0 / 2</span></div>
+            <div>ALERT <span id="alert">SAFE</span></div>
+        </section>
+
+        <main class="game-container">
+
+            <canvas id="gameCanvas" width="1000" height="600"></canvas>
+
+            <!-- MAIN MENU -->
+            <div class="overlay" id="startScreen">
+                <div class="overlay-content">
+                    <div class="symbol">♫</div>
+
+                    <h2>MARIMBA HYPSOMETER</h2>
+
+                    <p>THE RHYTHM OF THE ANCIENT HEIGHTS</p>
+
+                    <p>
+                        Enter the ancient percussion amphitheater.
+                        Measure the hidden heights and master the rhythm
+                        without waking the sentries.
+                    </p>
+
+                    <button id="startBtn">BEGIN ADVENTURE</button>
+
+                    <button id="howToPlayBtn" class="secondary-btn">
+                        HOW TO PLAY
+                    </button>
+                </div>
+            </div>
+
+            <!-- HOW TO PLAY SCREEN -->
+            <div class="overlay hidden" id="instructionsScreen">
+                <div class="overlay-content instruction-content">
+
+                    <div class="symbol">♫</div>
+
+                    <h2>HOW TO PLAY</h2>
+
+                    <div class="instructions">
+
+                        <h3>YOUR MISSION</h3>
+                        <p>
+                            Measure elevation steps across every glowing
+                            vertical shaft in both percussion amphitheater stages.
+                        </p>
+
+                        <h3>CONTROLS</h3>
+                        <p><strong>W / ↑</strong> – Move Up</p>
+                        <p><strong>S / ↓</strong> – Move Down</p>
+                        <p><strong>A / ←</strong> – Move Left</p>
+                        <p><strong>D / →</strong> – Move Right</p>
+                        <p><strong>SPACE</strong> – Strike the Mallet</p>
+
+                        <h3>RHYTHM MECHANIC</h3>
+                        <p>
+                            Approach a glowing measurement node.
+                            Watch the rhythm indicator and strike on
+                            the golden beat to measure its elevation.
+                        </p>
+
+                        <h3>LEVEL 1 – LEARN THE RHYTHM</h3>
+                        <p>
+                            Explore the introductory amphitheater.
+                            Learn the two-node hypsometer and measure
+                            both elevation shafts. No active acoustic
+                            dampeners or sentries are present.
+                        </p>
+
+                        <h3>LEVEL 2 – STEALTH CHALLENGE</h3>
+                        <p>
+                            Measure all elevation nodes while avoiding
+                            sound-sensitive sentries patrolling the
+                            central walkway.
+                        </p>
+
+                        <h3>ACOUSTIC DAMPENERS</h3>
+                        <p>
+                            BLUE – Inactive dampener.
+                        </p>
+                        <p>
+                            RED – Active sound danger zone.
+                            Time your movements carefully and avoid
+                            making dangerous sounds near active zones.
+                        </p>
+
+                        <h3>WATCH OUT FOR SENTRIES!</h3>
+                        <p>
+                            Guards can hear sounds. Avoid waking them.
+                            Watch for warning indicators and move away
+                            when they investigate.
+                        </p>
+
+                        <h3>HOW TO WIN</h3>
+                        <p>
+                            Complete every measurement in both levels
+                            to restore the ancient amphitheater.
+                            If caught, the mission ends.
+                        </p>
+
+                    </div>
+
+                    <button id="backToMenuBtn">
+                        BACK TO MAIN MENU
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- GAME RESULT SCREEN -->
+            <div class="overlay hidden" id="endScreen">
+                <div class="overlay-content">
+
+                    <div class="symbol">♫</div>
+
+                    <h2 id="endTitle">MISSION COMPLETE</h2>
+
+                    <p id="endMessage"></p>
+
+                    <button id="restartBtn">PLAY AGAIN</button>
+
+                </div>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>W A S D / ARROW KEYS : MOVE</p>
+            <p>SPACE : STRIKE MALLET</p>
+            <p>G0853 | RHYTHM STEALTH CHALLENGE</p>
+        </footer>
+
+    </div>
+
+    <script src="game.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #30213b 0%, #100e1d 65%);
+    color: #f8e8c0;
+    font-family: 'Trebuchet MS', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-wrapper {
+    width: 100%;
+    max-width: 1100px;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.game-header h1 {
+    color: #e8b65b;
+    font-size: clamp(22px, 4vw, 32px);
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px #e8b65b44;
+}
+
+.game-header p {
+    color: #a9a0bd;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 7px;
+}
+
+.game-id {
+    border: 1px solid #a47d42;
+    color: #e8c77c;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    background: #211d31;
+}
+
+.hud {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #211d31;
+    border: 1px solid #51405b;
+    border-radius: 9px;
+    padding: 15px;
+    margin-bottom: 14px;
+    color: #c6b8a1;
+    font-size: 13px;
+}
+
+.hud span {
+    color: #f4c56b;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.game-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border: 2px solid #b38a4c;
+    border-radius: 12px;
+    box-shadow: 0 0 35px #9c632d35;
+    background: #171329;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: #100c20f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    z-index: 5;
+    backdrop-filter: blur(5px);
+}
+
+.overlay-content {
+    width: 100%;
+    max-width: 560px;
+    animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.symbol {
+    color: #f4c56b;
+    font-size: 65px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 25px #f4c56b;
+}
+
+.overlay h2 {
+    color: #f4c56b;
+    font-size: clamp(22px, 4vw, 36px);
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.overlay p {
+    color: #d4c9d9;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.instructions {
+    margin-top: 18px;
+    padding: 18px;
+    background: #29213b;
+    border: 1px solid #6b536d;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.instructions h3 {
+    color: #f4c56b;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    margin-top: 17px;
+    margin-bottom: 7px;
+}
+
+.instructions h3:first-child {
+    margin-top: 0;
+}
+
+.instructions p {
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 3px 0;
+}
+
+.instructions strong {
+    color: #f4c56b;
+}
+
+.instruction-content {
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 5px 12px 15px;
+    scrollbar-width: thin;
+    scrollbar-color: #a47d42 #211d31;
+}
+
+.instruction-content::-webkit-scrollbar {
+    width: 7px;
+}
+
+.instruction-content::-webkit-scrollbar-track {
+    background: #211d31;
+}
+
+.instruction-content::-webkit-scrollbar-thumb {
+    background: #a47d42;
+    border-radius: 10px;
+}
+
+button {
+    margin-top: 18px;
+    background: linear-gradient(135deg, #d99b43, #f2d18a);
+    border: none;
+    color: #20172a;
+    padding: 15px 30px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.25s;
+    min-width: 210px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px #e7ae4d55;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.secondary-btn {
+    display: block;
+    margin: 12px auto 0;
+    background: transparent;
+    border: 1px solid #d9ad66;
+    color: #f4d18c;
+}
+
+.secondary-btn:hover {
+    background: #392a49;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #9388a5;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .game-header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hud {
+        font-size: 11px;
+    }
+
+    footer {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .overlay {
+        padding: 12px;
+    }
+
+    .symbol {
+        font-size: 42px;
+    }
+
+    .instructions {
+        padding: 12px;
+    }
+
+    button {
+        width: 100%;
+        padding: 13px;
+    }
+}
