@@ -466,9 +466,6 @@ function drawPlayer() {
     ctx.restore();
 }
 
-// --------------------------------------------------
-// GUARDS
-// --------------------------------------------------
 
 function drawGuards() {
     guards.forEach(guard => {
@@ -654,9 +651,6 @@ function drawDampeners() {
     });
 }
 
-// --------------------------------------------------
-// PARTICLES AND SOUND WAVES
-// --------------------------------------------------
 
 function drawParticles() {
     if (Math.random() < 0.06 && gameState !== "victory") {
