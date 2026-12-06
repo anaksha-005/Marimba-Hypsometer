@@ -132,9 +132,6 @@ function toggleSound() {
     }
 }
 
-// --------------------------------------------------
-// LEVEL CREATION
-// --------------------------------------------------
 
 function createLevel(number) {
     level = number;
@@ -243,10 +240,6 @@ function showMessage(text) {
     message = text;
     messageTimer = 180;
 }
-
-// --------------------------------------------------
-// BACKGROUND
-// --------------------------------------------------
 
 function drawBackground() {
     const gradient = ctx.createLinearGradient(0, 0, 0, H);
