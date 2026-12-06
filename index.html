@@ -29,7 +29,6 @@
 
             <canvas id="gameCanvas" width="1000" height="600" role="img" aria-label="Marimba Hypsometer rhythm adventure game area"></canvas>
 
-            
             <div class="overlay" id="startScreen">
                 <div class="overlay-content">
                     <div class="symbol">♫</div>
@@ -52,7 +51,6 @@
                 </div>
             </div>
 
-            
             <div class="overlay hidden" id="instructionsScreen">
                 <div class="overlay-content instruction-content">
 
@@ -98,9 +96,7 @@
                         </p>
 
                         <h3>ACOUSTIC DAMPENERS</h3>
-                        <p>
-                            BLUE – Inactive dampener.
-                        </p>
+                        <p>BLUE – Inactive dampener.</p>
                         <p>
                             RED – Active sound danger zone.
                             Time your movements carefully and avoid
@@ -130,7 +126,27 @@
                 </div>
             </div>
 
-            
+            <!-- NEW: LEVEL COMPLETE CARD -->
+            <div class="overlay hidden" id="levelCompleteScreen">
+                <div class="overlay-content">
+
+                    <div class="symbol">🏆</div>
+
+                    <h2 id="levelCompleteTitle">LEVEL 1 COMPLETE!</h2>
+
+                    <p id="levelCompleteMessage"></p>
+
+                    <button id="continueBtn" type="button">
+                        CONTINUE TO LEVEL 2
+                    </button>
+
+                    <button id="levelRestartBtn" class="secondary-btn" type="button">
+                        RESTART GAME
+                    </button>
+
+                </div>
+            </div>
+
             <div class="overlay hidden" id="endScreen">
                 <div class="overlay-content">
 
