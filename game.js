@@ -1395,9 +1395,7 @@ document.addEventListener("keyup", event => {
     keys[event.key] = false;
 });
 
-// --------------------------------------------------
-// MOUSE INPUT
-// --------------------------------------------------
+
 
 canvas.addEventListener("click", () => {
     if (gameState === "playing") {
@@ -1405,9 +1403,7 @@ canvas.addEventListener("click", () => {
     }
 });
 
-// --------------------------------------------------
-// BUTTON EVENTS
-// --------------------------------------------------
+-
 
 document.getElementById("startBtn")
     .addEventListener("click", startGame);
@@ -1421,9 +1417,7 @@ document.getElementById("backToMenuBtn")
 document.getElementById("restartBtn")
     .addEventListener("click", restartGame);
 
-// --------------------------------------------------
-// INITIALIZE
-// --------------------------------------------------
+
 
 createLevel(1);
 
