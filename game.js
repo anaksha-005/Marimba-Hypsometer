@@ -710,9 +710,7 @@ function drawWaves() {
     }
 }
 
-// --------------------------------------------------
-// RHYTHM INDICATOR
-// --------------------------------------------------
+
 
 function isGoldenBeat() {
     return beatPulse < 240 || beatPulse > 960;
@@ -773,9 +771,7 @@ function drawBeat() {
     );
 }
 
-// --------------------------------------------------
-// GAME MESSAGES
-// --------------------------------------------------
+
 
 function drawMessage() {
     if (messageTimer > 0) {
