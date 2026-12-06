@@ -312,9 +312,6 @@ function drawBackground() {
     }
 }
 
-// --------------------------------------------------
-// MEASUREMENT SHAFTS
-// --------------------------------------------------
 
 function drawShafts() {
     nodes.forEach((node, index) => {
@@ -369,10 +366,6 @@ function drawShafts() {
     });
 }
 
-// --------------------------------------------------
-// MARIMBA
-// --------------------------------------------------
-
 function drawMarimba() {
     for (let i = 0; i < 7; i++) {
         const x = 270 + i * 75;
@@ -407,9 +400,6 @@ function drawMarimba() {
     ctx.fillText("ANCIENT MARIMBA", 520, 515);
 }
 
-// --------------------------------------------------
-// PLAYER
-// --------------------------------------------------
 
 function drawPlayer() {
     const x = player.x;
