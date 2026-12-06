@@ -790,9 +790,7 @@ function drawMessage() {
     }
 }
 
-// --------------------------------------------------
-// COMPLETE GAME SCENE
-// --------------------------------------------------
+
 
 function drawScene() {
     ctx.clearRect(0, 0, W, H);
@@ -813,18 +811,13 @@ function drawScene() {
     drawMessage();
 }
 
-// --------------------------------------------------
-// NODE DETECTION
-// --------------------------------------------------
+
 
 function isNearNode(node) {
     return Math.abs(player.x - node.x) < 55 &&
         Math.abs(player.y - node.y) < 100;
 }
 
-// --------------------------------------------------
-// SOUND-SENSITIVE GUARDS
-// --------------------------------------------------
 
 function alertGuardsFromSound(soundRadius) {
     if (level !== 2) return;
@@ -862,9 +855,6 @@ function alertGuardsFromSound(soundRadius) {
     }
 }
 
-// --------------------------------------------------
-// MALLET STRIKE
-// --------------------------------------------------
 
 function strikeMallet() {
     if (gameState !== "playing" || strikeCooldown > 0) {
@@ -962,7 +952,7 @@ function strikeMallet() {
                 }, 2500);
 
             } else {
-                // FINAL NODE CELEBRATION
+                
 
                 gameState = "victory";
 
@@ -1012,9 +1002,7 @@ function strikeMallet() {
     }
 }
 
-// --------------------------------------------------
-// PLAYER MOVEMENT
-// --------------------------------------------------
+
 
 function updatePlayer(delta) {
     if (gameState !== "playing") return;
@@ -1050,9 +1038,7 @@ function updatePlayer(delta) {
     );
 }
 
-// --------------------------------------------------
-// GUARD MOVEMENT AND DETECTION
-// --------------------------------------------------
+
 
 function updateGuards(delta) {
     if (level !== 2 || gameState !== "playing") {
