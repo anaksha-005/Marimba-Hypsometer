@@ -1334,9 +1334,6 @@ function finishGame(won, reason = "") {
     ui.endScreen.classList.remove("hidden");
 }
 
-// --------------------------------------------------
-// LEVEL COMPLETION BUTTONS
-// --------------------------------------------------
 
 function continueToLevelTwo() {
     ui.levelCompleteScreen.classList.add("hidden");
@@ -1352,9 +1349,7 @@ function restartFromLevelCard() {
     startGame();
 }
 
-// --------------------------------------------------
-// START AND RESTART
-// --------------------------------------------------
+
 
 function startGame() {
     initializeAudio();
