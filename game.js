@@ -14,7 +14,10 @@ const ui = {
     instructionsScreen: document.getElementById("instructionsScreen"),
     endScreen: document.getElementById("endScreen"),
     endTitle: document.getElementById("endTitle"),
-    endMessage: document.getElementById("endMessage")
+    endMessage: document.getElementById("endMessage"),
+    levelCompleteScreen: document.getElementById("levelCompleteScreen"),
+    levelCompleteTitle: document.getElementById("levelCompleteTitle"),
+    levelCompleteMessage: document.getElementById("levelCompleteMessage")
 };
 
 const keys = {};
@@ -132,6 +135,9 @@ function toggleSound() {
     }
 }
 
+// --------------------------------------------------
+// LEVEL CREATION
+// --------------------------------------------------
 
 function createLevel(number) {
     level = number;
@@ -241,6 +247,10 @@ function showMessage(text) {
     messageTimer = 180;
 }
 
+// --------------------------------------------------
+// BACKGROUND
+// --------------------------------------------------
+
 function drawBackground() {
     const gradient = ctx.createLinearGradient(0, 0, 0, H);
 
@@ -312,6 +322,9 @@ function drawBackground() {
     }
 }
 
+// --------------------------------------------------
+// MEASUREMENT SHAFTS
+// --------------------------------------------------
 
 function drawShafts() {
     nodes.forEach((node, index) => {
@@ -366,6 +379,10 @@ function drawShafts() {
     });
 }
 
+// --------------------------------------------------
+// MARIMBA
+// --------------------------------------------------
+
 function drawMarimba() {
     for (let i = 0; i < 7; i++) {
         const x = 270 + i * 75;
@@ -400,6 +417,9 @@ function drawMarimba() {
     ctx.fillText("ANCIENT MARIMBA", 520, 515);
 }
 
+// --------------------------------------------------
+// PLAYER
+// --------------------------------------------------
 
 function drawPlayer() {
     const x = player.x;
@@ -466,6 +486,9 @@ function drawPlayer() {
     ctx.restore();
 }
 
+// --------------------------------------------------
+// GUARDS
+// --------------------------------------------------
 
 function drawGuards() {
     guards.forEach(guard => {
@@ -651,6 +674,9 @@ function drawDampeners() {
     });
 }
 
+// --------------------------------------------------
+// PARTICLES AND WAVES
+// --------------------------------------------------
 
 function drawParticles() {
     if (Math.random() < 0.06 && gameState !== "victory") {
@@ -710,7 +736,9 @@ function drawWaves() {
     }
 }
 
-
+// --------------------------------------------------
+// RHYTHM
+// --------------------------------------------------
 
 function isGoldenBeat() {
     return beatPulse < 240 || beatPulse > 960;
@@ -771,7 +799,9 @@ function drawBeat() {
     );
 }
 
-
+// --------------------------------------------------
+// MESSAGES
+// --------------------------------------------------
 
 function drawMessage() {
     if (messageTimer > 0) {
@@ -790,7 +820,9 @@ function drawMessage() {
     }
 }
 
-
+// --------------------------------------------------
+// DRAW SCENE
+// --------------------------------------------------
 
 function drawScene() {
     ctx.clearRect(0, 0, W, H);
@@ -811,13 +843,14 @@ function drawScene() {
     drawMessage();
 }
 
-
+// --------------------------------------------------
+// MEASUREMENT AND SOUND DETECTION
+// --------------------------------------------------
 
 function isNearNode(node) {
     return Math.abs(player.x - node.x) < 55 &&
         Math.abs(player.y - node.y) < 100;
 }
-
 
 function alertGuardsFromSound(soundRadius) {
     if (level !== 2) return;
@@ -855,6 +888,9 @@ function alertGuardsFromSound(soundRadius) {
     }
 }
 
+// --------------------------------------------------
+// MALLET STRIKE
+// --------------------------------------------------
 
 function strikeMallet() {
     if (gameState !== "playing" || strikeCooldown > 0) {
@@ -932,27 +968,30 @@ function strikeMallet() {
 
         if (measurements === nodes.length) {
             if (level === 1) {
-                gameState = "transition";
 
-                showMessage(
-                    "LEVEL 1 COMPLETE! Preparing advanced amphitheater..."
-                );
+                // LEVEL 1 BONUS AND COMPLETION CARD
+                const bonus = 500;
+                score += bonus;
 
+                gameState = "levelComplete";
+
+                ui.levelCompleteTitle.textContent =
+                    "LEVEL 1 COMPLETE!";
+
+                ui.levelCompleteMessage.textContent =
+                    `Amazing rhythm! Both elevation shafts measured successfully. ` +
+                    `Bonus earned: ${bonus} points. Total score: ${score}.`;
+
+                ui.levelCompleteScreen.classList.remove("hidden");
+
+                updateHUD();
                 playSuccessSound();
 
-                setTimeout(() => {
-                    if (gameState === "transition") {
-                        createLevel(2);
-                        gameState = "playing";
-
-                        showMessage(
-                            "LEVEL 2: Avoid sentries and active dampeners!"
-                        );
-                    }
-                }, 2500);
-
             } else {
-                
+
+                // LEVEL 2 COMPLETION BONUS
+                score += 1000;
+                updateHUD();
 
                 gameState = "victory";
 
@@ -1002,7 +1041,9 @@ function strikeMallet() {
     }
 }
 
-
+// --------------------------------------------------
+// PLAYER MOVEMENT
+// --------------------------------------------------
 
 function updatePlayer(delta) {
     if (gameState !== "playing") return;
@@ -1038,7 +1079,9 @@ function updatePlayer(delta) {
     );
 }
 
-
+// --------------------------------------------------
+// GUARD MOVEMENT - FIXED
+// --------------------------------------------------
 
 function updateGuards(delta) {
     if (level !== 2 || gameState !== "playing") {
@@ -1048,41 +1091,69 @@ function updateGuards(delta) {
     guards.forEach(guard => {
         const movement = guard.speed * delta / 16.67;
 
+        // Reduce the investigation timer only once per update.
         if (guard.investigateTimer > 0) {
-            const difference =
-                guard.investigateX - guard.x;
+            guard.investigateTimer = Math.max(
+                0,
+                guard.investigateTimer - delta
+            );
+
+            if (guard.investigateTimer === 0) {
+                guard.investigateX = null;
+            }
+        }
+
+        // Investigate the sound location while the timer is active.
+        if (
+            guard.investigateTimer > 0 &&
+            guard.investigateX !== null
+        ) {
+            const targetX = Math.max(
+                guard.start,
+                Math.min(guard.end, guard.investigateX)
+            );
+
+            const difference = targetX - guard.x;
 
             if (Math.abs(difference) > 8) {
+                // Move towards the sound location.
                 guard.direction = difference > 0 ? 1 : -1;
 
                 guard.x +=
                     guard.direction * movement * 1.6;
 
             } else {
-                guard.investigateTimer = Math.max(
-                    0,
-                    guard.investigateTimer - delta
-                );
-            }
+                // The guard reached the sound location.
+                // Resume normal patrol instead of freezing.
+                guard.x += movement * guard.direction;
 
-            guard.investigateTimer -= delta;
+                if (guard.x >= guard.end) {
+                    guard.x = guard.end;
+                    guard.direction = -1;
+                }
 
-            if (guard.investigateTimer <= 0) {
-                guard.investigateTimer = 0;
-                guard.investigateX = null;
+                if (guard.x <= guard.start) {
+                    guard.x = guard.start;
+                    guard.direction = 1;
+                }
             }
 
         } else {
+            // Normal independent guard patrol.
             guard.x += movement * guard.direction;
 
-            if (
-                guard.x >= guard.end ||
-                guard.x <= guard.start
-            ) {
-                guard.direction *= -1;
+            if (guard.x >= guard.end) {
+                guard.x = guard.end;
+                guard.direction = -1;
+            }
+
+            if (guard.x <= guard.start) {
+                guard.x = guard.start;
+                guard.direction = 1;
             }
         }
 
+        // Existing player detection remains unchanged.
         const distance = Math.hypot(
             player.x - guard.x,
             player.y - guard.y
@@ -1134,7 +1205,9 @@ function updateGuards(delta) {
     updateHUD();
 }
 
-
+// --------------------------------------------------
+// DAMPENER MOVEMENT
+// --------------------------------------------------
 
 function updateDampeners(delta) {
     if (level !== 2 || gameState !== "playing") {
@@ -1188,13 +1261,15 @@ function updateDampeners(delta) {
     updateHUD();
 }
 
+// --------------------------------------------------
+// GAME UPDATE
+// --------------------------------------------------
 
 function update(delta) {
     if (gameState !== "playing") return;
 
     elapsed += delta;
 
-    // Slower 1.2-second rhythm cycle
     beatPulse = elapsed % 1200;
 
     updatePlayer(delta);
@@ -1220,7 +1295,9 @@ function update(delta) {
     }
 }
 
-
+// --------------------------------------------------
+// GAME RESULT
+// --------------------------------------------------
 
 function finishGame(won, reason = "") {
     if (
@@ -1257,6 +1334,27 @@ function finishGame(won, reason = "") {
     ui.endScreen.classList.remove("hidden");
 }
 
+// --------------------------------------------------
+// LEVEL COMPLETION BUTTONS
+// --------------------------------------------------
+
+function continueToLevelTwo() {
+    ui.levelCompleteScreen.classList.add("hidden");
+
+    createLevel(2);
+
+    gameState = "playing";
+}
+
+function restartFromLevelCard() {
+    ui.levelCompleteScreen.classList.add("hidden");
+
+    startGame();
+}
+
+// --------------------------------------------------
+// START AND RESTART
+// --------------------------------------------------
 
 function startGame() {
     initializeAudio();
@@ -1272,6 +1370,7 @@ function startGame() {
     ui.startScreen.classList.add("hidden");
     ui.instructionsScreen.classList.add("hidden");
     ui.endScreen.classList.add("hidden");
+    ui.levelCompleteScreen.classList.add("hidden");
 
     updateHUD();
 }
@@ -1298,7 +1397,9 @@ function backToMenu() {
     ui.endScreen.classList.add("hidden");
 }
 
-
+// --------------------------------------------------
+// GAME LOOP
+// --------------------------------------------------
 
 function gameLoop(timestamp) {
     const delta = lastTime
@@ -1314,6 +1415,9 @@ function gameLoop(timestamp) {
     requestAnimationFrame(gameLoop);
 }
 
+// --------------------------------------------------
+// KEYBOARD CONTROLS
+// --------------------------------------------------
 
 document.addEventListener("keydown", event => {
     const key = event.key.toLowerCase();
@@ -1339,7 +1443,9 @@ document.addEventListener("keyup", event => {
     keys[event.key] = false;
 });
 
-
+// --------------------------------------------------
+// MOUSE CONTROL
+// --------------------------------------------------
 
 canvas.addEventListener("click", () => {
     if (gameState === "playing") {
@@ -1347,7 +1453,9 @@ canvas.addEventListener("click", () => {
     }
 });
 
--
+// --------------------------------------------------
+// BUTTON EVENTS
+// --------------------------------------------------
 
 document.getElementById("startBtn")
     .addEventListener("click", startGame);
@@ -1361,7 +1469,15 @@ document.getElementById("backToMenuBtn")
 document.getElementById("restartBtn")
     .addEventListener("click", restartGame);
 
+document.getElementById("continueBtn")
+    .addEventListener("click", continueToLevelTwo);
 
+document.getElementById("levelRestartBtn")
+    .addEventListener("click", restartFromLevelCard);
+
+// --------------------------------------------------
+// INITIALIZE GAME
+// --------------------------------------------------
 
 createLevel(1);
 
